@@ -1,25 +1,132 @@
-<form class="form-inline col-xs-12 panel-body-align" id="sm_forms">
-    <div class="form-group input-group-sm input-group-align">
-        <label class="label-style">姓名:</label>
-        <input id="sms_name" type="text" class="input-style" name="sms_name">
-    </div>
+<!-- 优化后的表单 -->
+<form id="sm_forms" class="form-container">
+  <div class="form-row">
+    <label for="sms_name">姓名：</label>
+    <input id="sms_name" name="sms_name" type="text" placeholder="请输入姓名" required>
+  </div>
 
-    <div class="input-group input-group-sm input-group-align">
-        <label class="label-style">性别:</label>
-        <input id="sms_sex" type="text" class="control-label label-input" name="sms_sex">
-    </div>
+  <div class="form-row">
+    <label for="sms_sex">性别：</label>
+    <select id="sms_sex" name="sms_sex">
+      <option value="">请选择</option>
+      <option value="男">男</option>
+      <option value="女">女</option>
+    </select>
+  </div>
 
+  <div class="form-row">
+    <label for="sms_type">职业：</label>
+    <input id="sms_type" name="sms_type" type="text" placeholder="请输入职业">
+  </div>
 
-    <div class="form-group input-group-sm input-group-align">
-        <label class="label-style" >职业:</label>
-        <input id="sms_type" type="text" class="control-label label-input" name="sms_type">
-    </div>
-
-    <div class="form-group button-group-interval">
-        <button id="sms_query" class="button-style">查询</button>
-    </div>
-
-    <div class="form-group button-group-interval">
-        <button id="sms_add" class="button-style">增加</button>
-    </div>
+  <div class="form-buttons">
+    <button type="button" id="sms_query">🔍 查询</button>
+    <button type="button" id="sms_add">➕ 增加</button>
+    <button type="reset" id="sms_reset">🔄 重置</button>
+  </div>
 </form>
+
+<!-- 内嵌样式 -->
+<style>
+  .form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 400px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .form-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .form-row label {
+    flex: 0 0 60px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .form-row input,
+  .form-row select {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: border-color 0.2s ease;
+  }
+
+  .form-row input:focus,
+  .form-row select:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+
+  .form-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+  }
+
+  .form-buttons button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .form-buttons button:hover {
+    background-color: #0056b3;
+  }
+
+  @media (max-width: 480px) {
+    .form-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .form-row label {
+      margin-bottom: 4px;
+    }
+
+    .form-buttons {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+</style>
+
+<!-- JS逻辑 -->
+<script>
+  document.getElementById('sms_query').addEventListener('click', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('sms_name').value.trim();
+    const sex = document.getElementById('sms_sex').value;
+    const job = document.getElementById('sms_type').value.trim();
+
+    if (!name && !sex && !job) {
+      alert("⚠️ 请至少填写一个查询条件！");
+      return;
+    }
+    console.log("查询参数:", { name, sex, job });
+    alert("✅ 查询成功！（控制台查看参数）");
+  });
+
+  document.getElementById('sms_add').addEventListener('click', function (e) {
+    e.preventDefault();
+    alert("📦 打开新增表单（此处可跳转新增页面）");
+  });
+
+  document.getElementById('sms_reset').addEventListener('click', function () {
+    alert("🔄 已重置表单");
+  });
+</script>
